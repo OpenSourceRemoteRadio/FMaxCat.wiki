@@ -3,9 +3,13 @@
 # Overview
 
 The purpose of this document is to give an overview of FMAX CAT and how to use the tool. The FMAX CAT tool greatly improves time taken to achieve timing closure by generating Manual Logic Duplication constraints and Fitter over-constraints.
+
 The basic scenario where the register duplication will help in timing is when analyzing a critical path where the source register has high fanout. Manually, user has to identify the source register which has high fanout to give duplicate atom constraints. It consumes lot of time. To overcome the manual efforts, MLD_CAT tool comes into picture. The MLD_Cat tool is used to automate the duplicate atom constraint generation. It takes quartus project information as an input, runs the timing analysis to generate qsf file. This generated QSF file has to be sourced into the main QSF file.
+
 The Fitter over-constraints are added on paths which are likely to fall into failing paths category. We have worked out certain set of criteria based on experience and generate them for paths meeting these criteria. For example, nodes with paths between DSP and memory blocks are always among failing paths. These constraints are generated in individual SDC file and has to be sourced into the main SDC file.
+
 Apart from generating the constraints, the tool also automates the seed sweep and failing path analysis. After seed sweep has been run, the tool analyses cross-seed violations and presents them in form of CSV file. Also Fmax and no. of failing paths in each seed is reported in form of CSV file.
+
 From the cross-seed violations report, the tool can generate the fitter over constraints for the paths which are common across more than configurable number of seeds.
 The seed sweep, failing path analysis and addition of common failing paths can be repeated in loop for more than 1 iteration.
 
